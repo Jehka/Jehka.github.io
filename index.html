@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jehkaran Singh, digital hardware</title>
+<meta name="description" content="Hardware research, RTL, FPGAs and chip layout. Flip a bit in a program running on my RISC-V core and see what breaks.">
+<meta property="og:title" content="Jehkaran Singh, digital hardware">
+<meta property="og:description" content="Flip a bit in a program running on my RISC-V core and see what breaks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jehka.github.io/">
+<meta property="og:image" content="https://jehka.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="#main">Jehkaran Singh</a>
+  <nav class="bar" aria-label="Sections">
+    <a href="#work">Work</a><a href="#research">Research</a><a href="#flip">Flip a bit</a><a href="#line">One line of RTL</a><a href="#layout">Layout</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+  </nav>
+  <details class="menu" id="menu">
+    <summary><span class="burger" aria-hidden="true"></span>Menu</summary>
+    <nav aria-label="Menu">
+      <a href="#work">Work</a><a href="#research">Research</a><a href="#flip">Flip a bit</a><a href="#line">One line of RTL</a><a href="#layout">Layout</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+<p class="fallback" id="fallback">The interactive parts of this page haven't loaded. My work is at <a href="https://github.com/Jehka">github.com/Jehka</a> and my writing is at <a href="https://theologysubtext.space">theologysubtext.space</a>.</p>
+<section class="hero">
+  <h1>I design hardware, test it until it breaks, and write down why.</h1>
+  <div class="intro">
+    <p>I'm an electronics engineer in training, moving into hardware research.</p>
+    <p>To see how I think, read <a href="https://theologysubtext.space">Theology Subtext</a>. To check my work, open <a href="https://github.com/Jehka">my GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="sheet" id="work" aria-label="What I do and where I did it">
+  <p class="how">This is a crossbar, the same structure I build on chips. What I do runs across and what I've made runs down. Pick any label or junction.</p>
+  <div id="xbar"></div>
+  <div class="readout" id="readout" aria-live="polite">
+    <div><h2 id="xname"></h2><p id="xsay"></p><p id="xlink"></p></div>
+    <dl id="xlist"></dl>
+  </div>
+  <div class="titleblock">
+    <div class="reach">
+      <p>Want the details, or have a problem that needs hardware?</p>
+      <p><a href="mailto:imjehkaransingh@gmail.com">Email me</a></p>
+    </div>
+    <img src="img/jehkaran.webp" width="540" height="720" alt="Jehkaran in a maroon turban, grey zip sweater and tie, standing against a sunlit stone wall">
+    <dl>
+      <div><dt>Drawn by</dt><dd>Jehkaran Singh</dd></div>
+      <div><dt>Research</dt><dd>Intern, IIIT Delhi, January to June 2027</dd></div>
+      <div><dt>Degree</dt><dd>B.Tech, Electronics and Computer Engineering, UPES. June 2027</dd></div>
+      <div><dt>Based in</dt><dd>New Delhi</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="research" id="research">
+  <h2>Research</h2>
+
+  <div id="papers"></div>
+  <div id="positions"></div>
+
+  <div class="questions" id="questions">
+    <h3>Questions I keep coming back to</h3>
+    <div id="asks"></div>
+  </div>
+</section>
+
+<section class="flipper" id="flip">
+  <div class="head">
+    <h2>Flip a bit and see who notices</h2>
+    <p>This is a small sorting program for a RISC-V core I built. Each row is one instruction and each square is one bit. <strong>Pick a square to flip that bit</strong> and run the program damaged.</p>
+  </div>
+
+  <div class="lab" id="lab">
+    <div class="mapwrap">
+      <div class="mapaxis" aria-hidden="true"><span>bit 31</span><span>bit 0</span></div>
+      <canvas id="map" width="704" height="726" aria-label="Map of 1,056 possible bit flips, coloured by outcome. Use the controls beside it to choose an instruction and a bit."></canvas>
+      <ul class="key" id="key"></ul>
+    </div>
+    <div class="bench">
+      <div class="pick">
+        <button type="button" id="prev" aria-label="Previous instruction">&#8593;</button>
+        <button type="button" id="next" aria-label="Next instruction">&#8595;</button>
+        <p><span id="say"></span></p>
+      </div>
+      <p class="asm"><code id="before"></code><code id="after" hidden></code></p>
+      <div class="bits" id="bits" role="group" aria-label="Bits of this instruction, 31 down to 0"></div>
+      <div class="result" id="result" aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <p id="why"></p>
+      </div>
+      <table class="mem">
+        <caption>What the program left in memory</caption>
+        <tbody>
+          <tr id="rin"><th scope="row">Input</th></tr>
+          <tr id="rok"><th scope="row">Expected</th></tr>
+          <tr id="rgot"><th scope="row">Got</th></tr>
+        </tbody>
+      </table>
+      <div class="try">
+        <button type="button" data-w="13" data-b="29">Make it sort 519 times</button>
+        <button type="button" data-w="18" data-b="12">Reverse the comparison</button>
+        <button type="button" data-w="11" data-b="31">Break a loop</button>
+        <button type="button" id="reset">Repair it</button>
+      </div>
+    </div>
+  </div>
+  <p class="note">Your browser is running my reference model of the chip. I ran every one of these faults on the real FPGA, plus 256 more in the input data. Model and hardware agreed on all 1,256 runs the model could classify. <a href="https://github.com/Jehka/minervaPortfolio/blob/main/docs/P5.md">Read how the campaign worked</a>.</p>
+</section>
+
+<section class="line" id="line">
+  <div class="head">
+    <h2>One line of RTL, followed down to the metal</h2>
+    <p>The core lives in a system-on-chip called MINERVA. One comparison inside its DMA engine cost nothing on the FPGA and then set the speed of the whole chip.</p>
+  </div>
+  <div class="descend">
+    <div class="steps" role="tablist" aria-label="Stages of the design" aria-orientation="vertical">
+      <button role="tab" id="t0" aria-controls="p0">In words</button>
+      <button role="tab" id="t1" aria-controls="p1">In RTL</button>
+      <button role="tab" id="t2" aria-controls="p2">On the FPGA</button>
+      <button role="tab" id="t3" aria-controls="p3">In standard cells</button>
+      <button role="tab" id="t4" aria-controls="p4">Proved and replaced</button>
+    </div>
+    <div class="panels">
+      <div role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0">
+        <p class="big">The DMA engine copies memory four bytes at a time. After each step it has to ask: is this the last one?</p>
+        <p>I start every block with a sentence like this. If I can't write the sentence, I'm not ready to write the RTL.</p>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+        <pre><code>if (remain_q &lt;= 32'd4) begin
+  remain_q &lt;= 32'd0;
+  <i>// last beat</i>
+end else begin
+  remain_q &lt;= remain_q - 32'd4;
+end</code></pre>
+        <p>The sentence becomes a 32-bit comparison. It reads well, it simulates correctly, and nothing about it looks expensive.</p>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+        <p class="big">Timing met at 100 MHz, with 0.29 ns to spare.</p>
+        <p>Vivado maps the comparison onto the Zynq's built-in carry logic, where it costs almost nothing. The system ran on a ZedBoard, and this line never showed up as a problem.</p>
+        <figure><img src="img/ila.webp" width="1200" height="765" loading="lazy" alt="Logic analyser capture from the ZedBoard showing a debug register changing after a fault is injected"><figcaption>MINERVA on the ZedBoard, captured live: a fault written over the interconnect changes a CPU register.</figcaption></figure>
+      </div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
+        <div class="chain" id="chain" role="img" aria-label="Fifteen logic gates in series, taking about 16 nanoseconds"></div>
+        <p class="big">Fifteen gates in a row, about 16 ns.</p>
+        <p>Sky130 has no free carry chain. Yosys built the comparison as a ripple of small gates, and all six failing setup paths ran through it. The FPGA had been hiding the slowest path in the design.</p>
+      </div>
+      <div role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
+        <pre><code>wire remain_gt4 = (|remain_q[31:3])
+                | (remain_q[2] &amp; (|remain_q[1:0]));</code></pre>
+        <p>A number is above 4 if any bit from 3 up is set, or if bit 2 is set along with bit 1 or 0. No ripple needed. I proved the two versions equivalent with a SAT solver instead of trusting the argument. You can try to catch them disagreeing:</p>
+        <div class="cmp">
+          <label for="rem">Bytes remaining</label>
+          <input id="rem" type="number" min="0" max="4294967295" step="1" value="5" inputmode="numeric">
+          <p id="cmpout" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layout" id="layout">
+  <div class="die" id="die">
+    <img src="img/die-small.webp" width="1000" height="1000" alt="Layout of the MINERVA chip: a field of standard cells above two rectangular SRAM macros">
+    <div class="lens" id="lens" hidden></div>
+  </div>
+  <div class="dietext">
+    <h2>The same chip, laid out</h2>
+    <p>This is MINERVA hardened on the open Sky130 process. The two blocks at the bottom are SRAM macros, and the dense field above them is the processor, cache, DMA engine and crossbar.</p>
+    <p class="hint">Move over the layout, or drag on a touch screen, to look closer.</p>
+    <dl>
+      <div><dt>Clock</dt><dd>45 MHz, timing-clean at nine PVT corners</dd></div>
+      <div><dt>Size</dt><dd>1.96 mm², 69,978 standard cells</dd></div>
+      <div><dt>Signoff checks</dt><dd>No DRC, LVS or antenna errors</dd></div>
+      <div><dt>Flow</dt><dd>LibreLane: Yosys, OpenROAD, Magic, KLayout</dd></div>
+    </dl>
+    <p>The SRAMs are characterised only at the typical corner, so timing through them is approximate elsewhere. The chip has not been fabricated. <a href="https://github.com/Jehka/minervaPortfolio/blob/main/docs/P6_sram_integration.md">Read the layout notes</a>, including 8.4 million DRC errors that didn't exist.</p>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Other things I've built</h2>
+
+  <div id="features"></div>
+  <ul class="more" id="more"></ul>
+</section>
+
+<section class="writing" id="writing">
+  <h2>I also write about books, films and the odd poem</h2>
+  <p class="lede">My blog is called Theology Subtext. Its premise is that nothing is only what it appears to be, which turns out to be a good attitude for debugging too.</p>
+  <ul id="posts"></ul>
+  <p><a href="https://theologysubtext.space">All posts on Theology Subtext</a></p>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Let's talk about hardware</h2>
+    <p>I'm looking for research in computer architecture and hardware acceleration. I'm also open to RTL, FPGA, SoC and physical design work.</p>
+    <p class="mail"><a href="mailto:imjehkaransingh@gmail.com">imjehkaransingh@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/jehkaran">linkedin.com/in/jehkaran</a></p>
+    <p><a href="https://github.com/Jehka">github.com/Jehka</a></p>
+  </div>
+  <dl id="background"></dl>
+</section>
+</main>
+<script src="content.js"></script>
+<script src="js/crosstalk.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/render.js"></script>
+<script src="js/crossbar.js"></script>
+<script src="js/model.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
