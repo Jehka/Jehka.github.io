@@ -1,7 +1,7 @@
 // Checks content.js for mistakes before publishing: node test/check-content.js
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 const S = require("../content.js"), bad = [], warn = [];
-const demos = [...fs.readFileSync(path.join(root, "js/demos.js"), "utf8").matchAll(/^  (\w+): \{$/gm)].map(m => m[1]);
+const demos = [...["js/demos.js", "js/noc-demo.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n").matchAll(/^  (\w+): \{$/gm)].map(m => m[1]);
 const page = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const anchors = new Set([...page.matchAll(/id="([^"]+)"/g)].map(m => m[1]).concat(S.projects.filter(p => p.feature).map(p => slug(p.name))));

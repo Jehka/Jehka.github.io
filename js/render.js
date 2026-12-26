@@ -19,6 +19,7 @@
   const feature = p => {
     const f = p.feature, own = p.link && p.link[1][0] !== "#" ? `<p>${a(p.link)}</p>` : "";
     const words = `<div><h3>${esc(f.title)}</h3>${f.text.map(t => `<p>${esc(t)}</p>`).join("")}${own}</div>`;
+    if (f.demo && D[f.demo].full) return `<article class="demo full" id="${slug(p.name)}">${words}${f.image ? `<img src="${esc(f.image)}" loading="lazy" alt="${esc(f.alt)}">` : ""}<div class="scope" data-demo="${f.demo}">${D[f.demo].html}</div></article>`;
     if (f.demo) return `<article class="demo" id="${slug(p.name)}">${words}<div class="scope" data-demo="${f.demo}">${D[f.demo].html}</div></article>`;
     if (f.image) return `<article class="wide${side++ % 2 ? " flip" : ""}" id="${slug(p.name)}"><img src="${esc(f.image)}" loading="lazy" alt="${esc(f.alt)}">${words}</article>`;
     return `<article class="plain" id="${slug(p.name)}">${words}</article>`;

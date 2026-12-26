@@ -47,6 +47,7 @@ A new skill goes in `skills` and becomes a crossbar row. Keep the crossbar to ab
 node test/check-content.js
 node test/check-model.js
 node test/check-crosstalk.js
+node test/check-noc.js
 ```
 
 Then look at the page at desktop and phone widths.

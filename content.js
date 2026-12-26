@@ -50,7 +50,7 @@ const SITE = {
         words: "Every phase written up, including the bugs"
       } },
 
-    { name: "Mini-NoC", say: "A network inside a chip. You can ping its blocks from a laptop.",
+    { name: "Mini-NoC", say: "A network inside a chip. Every block has its own IP address.",
       link: ["Mini-NoC on GitHub", "https://github.com/Jehka/miniNOC"],
       did: {
         rtl: "A 9 by 10 packet crossbar with arbitration and backpressure",
@@ -61,9 +61,10 @@ const SITE = {
       },
       feature: {
         title: "Mini-NoC, a network inside a chip",
-        text: ["Eight endpoints and a shared memory joined by a packet switch I wrote from scratch. Every endpoint has its own IP address, so you can ping a block inside the FPGA from a laptop.",
-          "It closes timing at 70 MHz on a ZedBoard. To test the testbenches I planted 11 bugs, and they caught all 11."],
-        image: "img/noc-board.webp", alt: "ZedBoard running Mini-NoC with an Ethernet cable attached"
+        text: ["Eight endpoints and a shared memory joined by a packet switch I wrote from scratch. Every one has its own IP address, so a laptop can send a message straight to a block inside the FPGA.",
+          "It closes timing at 70 MHz on a ZedBoard. To test the testbenches I planted 11 bugs, and they caught all 11.",
+          "Below is a slowed-down model of the board. Its packets match my Wireshark captures bit for bit, and its turn-taking matches the simulated RTL."],
+        demo: "noc", image: "img/noc-board.webp", alt: "ZedBoard running Mini-NoC with an Ethernet cable attached"
       } },
 
     { name: "LPULite port", say: "An open-source language-model accelerator, moved from an Intel board to a ZedBoard.",
