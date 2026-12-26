@@ -13,7 +13,7 @@
   put("positions", SITE.positions.map(p => entry(p.when, `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`)).join("") + entry("Interests", `<p>${esc(SITE.interests)}</p>`));
   put("asks", SITE.questions.map(q => `<div class="q"><h4>${esc(q.ask)}</h4><p>${esc(q.text)}${q.link ? " " + a(q.link) + "." : ""}</p></div>`).join(""));
 
-  // Demos lead the section, then projects with photographs.
+  // Projects with a step follow the signal and lead the section. Then other demos, then photographs.
   const big = SITE.projects.filter(p => p.feature), D = window.Demos;
   let side = 0;
   const feature = p => {
@@ -24,7 +24,9 @@
     if (f.image) return `<article class="wide${side++ % 2 ? " flip" : ""}" id="${slug(p.name)}"><img src="${esc(f.image)}" loading="lazy" alt="${esc(f.alt)}">${words}</article>`;
     return `<article class="plain" id="${slug(p.name)}">${words}</article>`;
   };
-  put("features", big.filter(p => p.feature.demo).concat(big.filter(p => !p.feature.demo)).map(feature).join(""));
+  const rank = p => (p.feature.step ? 0 : p.feature.demo ? 1 : 2), path = big.filter(p => p.feature.step);
+  put("features", [...big].sort((x, y) => rank(x) - rank(y)).map(feature).join(""));
+  put("path", path.map(p => `<li><a href="#${slug(p.name)}"><b>${esc(p.feature.step)}</b> <span>${esc(p.name)}</span></a></li>`).join(""));
   document.querySelectorAll("[data-demo]").forEach(el => D[el.dataset.demo].start(el));
   put("more", SITE.projects.filter(p => p.list).map(p => `<li>${p.link ? a([p.name, p.link[1]]) : `<b>${esc(p.name)}</b>`}<p>${esc(p.list)}</p></li>`).join(""));
   put("posts", SITE.writing.map(w => `<li>${a([w.title, w.url])}<span>${esc(w.about)}</span></li>`).join(""));

@@ -50,21 +50,50 @@ const SITE = {
         words: "Every phase written up, including the bugs"
       } },
 
-    { name: "Mini-NoC", say: "A network inside a chip. Every block has its own IP address.",
-      link: ["Mini-NoC on GitHub", "https://github.com/Jehka/miniNOC"],
+    { name: "Air-quality monitor", say: "Gas and light sensors that raise an alarm with no processor involved.",
+      link: ["Air-quality monitor on GitHub", "https://github.com/Jehka/multiSignalProcessing"],
       did: {
-        rtl: "A 9 by 10 packet crossbar with arbitration and backpressure",
-        verify: "I planted 11 bugs and the testbenches caught 11",
-        fpga: "Timing met at 70 MHz on a ZedBoard",
-        code: "A bare-metal UDP and ARP stack",
-        words: "I wrote the spec before the RTL"
+        rtl: "Three sensors, moving limits and one alarm decision",
+        verify: "The alarm logic passes its 15 simulation tests"
       },
       feature: {
-        title: "Mini-NoC, a network inside a chip",
-        text: ["Eight endpoints and a shared memory joined by a packet switch I wrote from scratch. Every one has its own IP address, so a laptop can send a message straight to a block inside the FPGA.",
-          "It closes timing at 70 MHz on a ZedBoard. To test the testbenches I planted 11 bugs, and they caught all 11.",
-          "Below is a slowed-down model of the board. Its packets match my Wireshark captures bit for bit, and its turn-taking matches the simulated RTL."],
-        demo: "noc", image: "img/noc-board.webp", alt: "ZedBoard running Mini-NoC with an Ethernet cable attached"
+        step: "Sense",
+        title: "An alarm that learns what normal is",
+        text: ["Two gas sensors and a light sensor, watched by FPGA logic with no processor involved. Gas sensors drift, so a fixed limit would soon be wrong. Mine moves with the room, using only shifts and adds.",
+          "The catch is that it adapts. A sudden leak trips it at once, but a slow one gets taken for normal. Try both.",
+          "This has run in simulation. The demo gives the same answers as that RTL on 1,641 test samples."],
+        demo: "alarm"
+      } },
+
+    { name: "PYNQ filter", say: "A 27-tap streaming filter, from C++ to a PYNQ-Z2.",
+      link: ["Try the filter below", "#pynq-filter"],
+      did: {
+        verify: "RTL co-simulation passes",
+        fpga: "One sample every clock at 100 MHz",
+        code: "Written in C++ with Vitis HLS, from a lab tutorial"
+      },
+      feature: {
+        step: "Clean",
+        title: "A streaming filter, from C++ to a PYNQ board",
+        text: ["A 27-tap FIR filter I built in Vitis HLS, following a lab tutorial. It takes one sample every clock at 100 MHz, uses 6 DSP slices, and sits behind an AXI DMA on a PYNQ-Z2 so Python can stream data through it. RTL co-simulation passes.",
+          "I've just started taking the same flow to an RFSoC 4x2."],
+        demo: "filter"
+      } },
+
+    { name: "AI-assisted memory", say: "A memory that learns when fetching ahead is worth it.",
+      link: ["AI-assisted memory on GitHub", "https://github.com/Jehka/aiMemory"],
+      did: {
+        research: "Is a prefetch worth the energy it costs?",
+        rtl: "A perceptron that keeps learning in hardware",
+        verify: "28% lower mean read latency in simulation"
+      },
+      feature: {
+        step: "Remember",
+        title: "A memory that guesses what you'll ask for next",
+        text: ["Reading this memory takes two clock cycles. If it fetches a word before you ask, you get it in one. But a wrong guess still costs energy, so a small perceptron in the hardware learns when guessing is worth it.",
+          "My first version guessed correctly and was still useless, because every word arrived a moment too late. Untick the first box to see it.",
+          "Mean read latency falls 28% in simulation. The demo makes the same fetches as my RTL, in the same order."],
+        demo: "memory"
       } },
 
     { name: "LPULite port", say: "An open-source language-model accelerator, moved from an Intel board to a ZedBoard.",
@@ -75,33 +104,29 @@ const SITE = {
         fpga: "2.3 times the throughput with a hardware loader"
       },
       feature: {
+        step: "Compute",
         title: "A language model on a small FPGA",
-        text: ["A port of the open-source LPULite accelerator from an Intel board to a ZedBoard. It didn't fit until I found that two large shifters in every multiplier could never be active together, and merged them.",
-          "I then added a hardware loader, which took it from 32 to 74 tokens per second."],
-        image: "img/lpu-board.webp", alt: "ZedBoard running the LPULite accelerator"
+        text: ["A port of the open-source LPULite accelerator, from an Intel board to a ZedBoard. It runs a small character-level language model.",
+          "It didn't fit, and then it wasn't fast. Both times the fix came from finding out where the problem really was. Try my options in order."],
+        demo: "lpu", image: "img/lpu-board.webp", alt: "ZedBoard running the LPULite accelerator"
       } },
 
-    { name: "AI-assisted memory", say: "A memory that learns when fetching ahead is worth it.",
-      link: ["AI-assisted memory on GitHub", "https://github.com/Jehka/aiMemory"],
+    { name: "Mini-NoC", say: "A network inside a chip. Every block has its own IP address.",
+      link: ["Mini-NoC on GitHub", "https://github.com/Jehka/miniNOC"],
       did: {
-        research: "Is a prefetch worth the energy it costs?",
-        rtl: "A perceptron that keeps learning in hardware",
-        verify: "28% lower mean read latency in simulation"
-      },
-      list: "A perceptron in hardware that learns whether a prefetch is worth its energy. Mean read latency falls 28% in simulation." },
-
-    { name: "PYNQ filter", say: "A 27-tap streaming filter, from C++ to a PYNQ-Z2.",
-      link: ["Try the filter below", "#pynq-filter"],
-      did: {
-        verify: "RTL co-simulation passes",
-        fpga: "One sample every clock at 100 MHz",
-        code: "Written in C++ with Vitis HLS, from a lab tutorial"
+        rtl: "A 9 by 10 packet crossbar with arbitration and backpressure",
+        verify: "I planted 11 bugs and the testbenches caught 11",
+        fpga: "Timing met at 70 MHz on a ZedBoard",
+        code: "A bare-metal UDP and ARP stack",
+        words: "I wrote the spec before the RTL"
       },
       feature: {
-        title: "A streaming filter, from C++ to a PYNQ board",
-        text: ["A 27-tap FIR filter I built in Vitis HLS, following a lab tutorial. It takes one sample every clock at 100 MHz, uses 6 DSP slices, and sits behind an AXI DMA on a PYNQ-Z2 so Python can stream data through it. RTL co-simulation passes.",
-          "I've just started taking the same flow to an RFSoC 4x2."],
-        demo: "filter"
+        step: "Send",
+        title: "Mini-NoC, a network inside a chip",
+        text: ["Eight endpoints and a shared memory joined by a packet switch I wrote from scratch. Every one has its own IP address, so a laptop can send a message straight to a block inside the FPGA.",
+          "It closes timing at 70 MHz on a ZedBoard. To test the testbenches I planted 11 bugs, and they caught all 11.",
+          "Below is a slowed-down model of the board. Its packets match my Wireshark captures bit for bit, and its turn-taking matches the simulated RTL."],
+        demo: "noc", image: "img/noc-board.webp", alt: "ZedBoard running Mini-NoC with an Ethernet cable attached"
       } },
 
     { name: "Package signals", say: "How package traces distort and disturb the signals they carry.",
@@ -113,6 +138,7 @@ const SITE = {
         words: "Rechecking my report exposed a mismatched comparison, now corrected"
       },
       feature: {
+        step: "Survive",
         title: "How loud is the wire next door?",
         text: ["Two traces run side by side for 15 mm inside a chip package. Only one of them is switching. I extracted their resistance and capacitance in Ansys, and this circuit is built from those numbers.",
           "The surprise was solder mask. A 50 µm coat raised a trace's own capacitance by 14%, but its coupling to the neighbour by 59%."],
@@ -125,14 +151,6 @@ const SITE = {
         layout: "Aiming for a signoff-clean layout",
         analog: "Phase detector, charge pump and ring oscillator"
       } },
-
-    { name: "Air-quality monitor", say: "Gas and light sensors that raise an alarm with no processor involved.",
-      link: ["Air-quality monitor on GitHub", "https://github.com/Jehka/multiSignalProcessing"],
-      did: {
-        rtl: "Three filtered channels feeding one alarm decision",
-        verify: "The alarm logic passes its 15 simulation tests"
-      },
-      list: "Two gas sensors and a light sensor, filtered and combined in FPGA logic. It tracks each sensor's drift without a single multiplier." },
 
     { name: "Optical data logger", say: "My first complete FPGA pipeline, from a light sensor to a laptop.",
       link: ["Optical data logger on GitHub", "https://github.com/Jehka/opticalFPGADataAcquistion"],

@@ -31,7 +31,9 @@ Add it to `projects`. Use any mix of `did`, `feature` and `list`.
 ```
 
 Images go in `img/` as WebP, about 1400 px wide and under 500 KB, with metadata removed.
-A new interactive demo goes in `js/demos.js` with `html` and `start(element)`.
+A new interactive demo gets its own `js/<name>-demo.js` with `html` and `start(element)`, plus a script tag in `index.html`.
+Port the real logic, then add a `test/check-<name>.js` that compares it with the RTL or measured data.
+`feature.step` is one verb. It puts the project on the signal path at the top of the section, in the order of `projects`.
 A new skill goes in `skills` and becomes a crossbar row. Keep the crossbar to about 14 projects.
 
 ## Rules for the text
@@ -48,6 +50,8 @@ node test/check-content.js
 node test/check-model.js
 node test/check-crosstalk.js
 node test/check-noc.js
+node test/check-alarm.js
+node test/check-memory.js
 ```
 
 Then look at the page at desktop and phone widths.
