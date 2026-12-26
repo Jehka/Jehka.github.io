@@ -1,7 +1,5 @@
 // Runs the memory demo's model through the testbench's traffic and compares every prefetch and
 // every hit, in order, with the RTL of Jehka/aiMemory (memory-rtl.txt).
-// The perceptron gate was synthesised to a netlist first. Simulated straight from source it scores
-// with stale weights, because "assign y_now = dot(x_now)" doesn't wake when the weights change.
 const fs = require("fs"), path = require("path"), { Memory, Lfsr } = require("../js/memory.js");
 const rows = fs.readFileSync(path.join(__dirname, "memory-rtl.txt"), "utf8").trim().split(/\r?\n/).slice(1).map(l => l.split(" : "));
 const MODES = { BASELINE: { fetch: false }, UNGATED: { gate: false }, AI: {} };

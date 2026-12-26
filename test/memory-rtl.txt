@@ -1,4 +1,4 @@
-# ahead mode reads hits prefetches dropped array_reads : prefetched (address) and hit (+address), in order. From Jehka/aiMemory in Icarus Verilog, with perceptron_gate.v synthesised by Yosys.
+# ahead mode reads hits prefetches dropped array_reads : prefetched (address) and hit (+address), in order. From Jehka/aiMemory in Icarus Verilog.
 2 BASELINE 128 0 0 0 128 : 
 2 BASELINE 96 0 0 0 96 : 
 2 BASELINE 96 0 0 0 96 : 
