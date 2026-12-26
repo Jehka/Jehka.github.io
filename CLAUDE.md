@@ -39,6 +39,7 @@ A new skill goes in `skills` and becomes a crossbar row. Keep the crossbar to ab
 ## Rules for the text
 
 - This repo is public, including its history. Never commit unpublished work, not even hidden or commented out.
+- Describe the clock recovery capstone at abstract level only. Its demo is a textbook loop.
 - Take every number from the project's own repo, and rerun its tests where possible.
 - Say when a result comes from simulation and not hardware. Name team work as team work.
 - Short, plain sentences in the first person. Say what the thing does before how it works.
@@ -52,6 +53,7 @@ node test/check-crosstalk.js
 node test/check-noc.js
 node test/check-alarm.js
 node test/check-memory.js
+node test/check-recover.js
 ```
 
 Then look at the page at desktop and phone widths.

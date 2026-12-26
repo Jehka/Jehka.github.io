@@ -7,20 +7,23 @@ Object.assign(window.Demos, {
         <label>Air quality<input type="range" min="0" max="4095" step="5" value="900"></label>
         <label>Light<input type="range" min="0" max="4095" step="5" value="600"></label>
       </div>
-      <div class="try"><button type="button" data-do="fast">Sudden leak</button><button type="button" data-do="slow">Slow leak</button><button type="button" data-do="all">Everything at once</button><button type="button" data-do="calm">Clear the air</button></div><p class="told"></p>`,
+      <div class="try"><button type="button" data-do="spike">One bad reading</button><button type="button" data-do="fast">Sudden leak</button><button type="button" data-do="slow">Slow leak</button><button type="button" data-do="all">Everything at once</button><button type="button" data-do="calm">Clear the air</button></div><p class="told"></p>`,
     start(el) {
-      const { Monitor, LEVEL } = window.Alarm, REST = [700, 900, 600], KEEP = 220, NAMES = ["Alcohol gas", "Air quality", "Light"];
+      const { Monitor, LEVEL } = window.Alarm, REST = [700, 900, 600], KEEP = 220, EACH = 500, // each step on screen is 500 samples, half a second at 1 kHz
+         NAMES = ["Alcohol gas", "Air quality", "Light"];
       const svg = el.querySelector("svg"), big = el.querySelector(".big"), told = el.querySelector(".told"), knobs = [...el.querySelectorAll("input")];
       const mon = new Monitor(), past = [];
-      let goal = null, until = 0, timer = 0, shown = "", seed = 5;
+      let goal = null, until = 0, timer = 0, shown = "", seed = 5, spike = false;
       const noise = () => ((seed = (seed * 16807) % 2147483647) % 41) - 20;
       const step = () => {
         // Buttons move the sliders at a fixed number of counts per sample.
         if (goal) knobs.forEach((k, i) => { const d = goal.to[i] - k.value; k.value = +k.value + Math.sign(d) * Math.min(Math.abs(d), goal.rate); });
-        const v = knobs.map(k => Math.max(0, Math.min(4095, +k.value + noise())));
-        mon.sample(v);
+        const at = knobs.map(k => +k.value); let v;
+        for (let n = 0; n < EACH; n++) mon.sample(v = at.map(a => Math.max(0, Math.min(4095, a + noise()))));
+        if (spike) { mon.sample(v = [4095, at[1], at[2]]); spike = false; }
         past.push(v.map((x, i) => [x, mon.ch[i].hi, mon.ch[i].on])); if (past.length > KEEP) past.shift();
       };
+      const rest = () => { mon.ch.forEach((c, i) => c.settle(REST[i])); for (let n = 0; n < KEEP; n++) step(); };
       const draw = () => {
         const H = 96, y = (v, i) => (i * 102 + 92 - Math.min(v, 6200) / 6200 * 74).toFixed(1), x = k => (k / (KEEP - 1) * 640).toFixed(1);
         svg.innerHTML = NAMES.map((n, i) => {
@@ -33,23 +36,25 @@ Object.assign(window.Demos, {
         if (now !== shown) big.textContent = shown = now;
       };
       const tick = () => { step(); draw(); if (performance.now() > until) { clearInterval(timer); timer = 0; } };
-      const run = () => { until = performance.now() + 14000; if (!timer) timer = setInterval(tick, 45); };
+      const run = () => { until = performance.now() + 20000; if (!timer) timer = setInterval(tick, 45); };
       const SAY = {
-        fast: "The reading outran the limit, so it warned. Now watch the limit climb until this counts as normal.",
-        slow: "The same amount of gas, arriving slowly. The limit stays ahead of it, so nothing is raised.",
+        spike: "One reading out of thousands hit the top. The alarm judges an average of eight, so it stays quiet.",
+        fast: "The reading outran the limit, so it warns. If nothing changes, the limit catches up after about 70 seconds and calls it normal.",
+        slow: "The same amount of gas, arriving over two minutes. The limit stays ahead of it, so nothing is raised.",
         all: "One sensor is a warning, both gas sensors are danger, and all three are critical.",
         calm: "Back to rest. The limits drift down again.",
-        hand: "Drag quickly, then slowly, and compare. This is slowed down so you can see it."
+        hand: "Drag quickly, then very slowly, and compare. The chart shows about two minutes, sped up."
       };
-      const go = { fast: [[3700, 900, 600], 400], slow: [[3700, 900, 600], 16], all: [[3700, 3900, 3600], 400], calm: [REST, 60] };
+      const go = { spike: [REST, 60], fast: [[3700, 900, 600], 1500], slow: [[3700, 900, 600], 12], all: [[3700, 3900, 3600], 1500], calm: [REST, 60] };
       el.querySelector(".try").onclick = e => {
         const k = e.target.dataset.do; if (!k) return;
         // Leaks start from rested sensors, so the two are a fair comparison.
-        if (k !== "calm") { knobs.forEach((s, i) => (s.value = REST[i])); goal = null; for (let n = 0; n < 600; n++) step(); }
+        if (k !== "calm") { knobs.forEach((s, i) => (s.value = REST[i])); goal = null; rest(); }
+        if (k === "spike") spike = true;
         goal = { to: go[k][0], rate: go[k][1] }; told.textContent = SAY[k]; run();
       };
       knobs.forEach(k => (k.oninput = () => { goal = null; told.textContent = SAY.hand; run(); }));
-      for (let n = 0; n < 700; n++) step();
+      rest();
       told.textContent = "Drag a sensor, or start a leak."; draw();
     }
   }

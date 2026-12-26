@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript. There is nothing to build.
 - `js/render.js` and `js/crossbar.js` build the page from `content.js`.
 - `js/demos.js` has the filter and crosstalk demos, and `js/crosstalk.js` the circuit behind the second.
 - `js/alarm.js` and `js/memory.js` are ports of the air-quality alarm and the AI-assisted memory. `js/alarm-demo.js` and `js/memory-demo.js` draw them.
+- `js/recover.js` is a textbook clock recovery loop, not the capstone's circuit. `js/recover-demo.js` draws it.
 - `js/lpu-demo.js` shows the measured numbers from the LPULite port report.
 - `js/noc.js` models Mini-NoC, and `js/noc-demo.js` draws its diagram and terminal.
 - `js/model.js` is a port of the MINERVA fault-injection reference model.
@@ -38,6 +39,7 @@ node test/check-content.js     # mistakes in content.js
 node test/check-model.js       # fault model against 1,312 rows of campaign data
 node test/check-crosstalk.js   # crosstalk circuit against the Ansys results
 node test/check-alarm.js       # alarm demo against the simulated RTL
+node test/check-recover.js     # sanity checks for the clock recovery demo
 node test/check-memory.js      # memory demo against the RTL, every prefetch in order
 node test/check-noc.js         # Mini-NoC demo against captured packets and the RTL arbiter
 ```

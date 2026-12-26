@@ -54,14 +54,14 @@ const SITE = {
       link: ["Air-quality monitor on GitHub", "https://github.com/Jehka/multiSignalProcessing"],
       did: {
         rtl: "Three sensors, moving limits and one alarm decision",
-        verify: "The alarm logic passes its 15 simulation tests"
+        verify: "42 self-checking simulation tests"
       },
       feature: {
         step: "Sense",
         title: "An alarm that learns what normal is",
         text: ["Two gas sensors and a light sensor, watched by FPGA logic with no processor involved. Gas sensors drift, so a fixed limit would soon be wrong. Mine moves with the room, using only shifts and adds.",
-          "The catch is that it adapts. A sudden leak trips it at once, but a slow one gets taken for normal. Try both.",
-          "This has run in simulation. The demo gives the same answers as that RTL on 1,641 test samples."],
+          "It judges an average of eight readings, so one bad one can't trip it. A sudden leak does. The catch is that it adapts: a slow enough leak gets taken for normal.",
+          "This has run in simulation. The demo gives the same answers as that RTL on 3,282 test samples."],
         demo: "alarm"
       } },
 
@@ -147,9 +147,18 @@ const SITE = {
 
     { name: "Clock recovery", say: "A clock and data recovery IC for PCIe Gen1 and Gen2. In progress, with a team.",
       did: {
+        verify: "The loop locks in transistor-level simulation at both speeds",
         rtl: "Divider, lock detect and deserialiser",
         layout: "Aiming for a signoff-clean layout",
         analog: "Phase detector, charge pump and ring oscillator"
+      },
+      feature: {
+        step: "Recover",
+        title: "Finding a clock that was never sent",
+        text: ["Fast links send bits with no clock beside them. The receiver has to work one out from the edges in the data, then read every bit near its middle.",
+          "That's my capstone: a low-power clock and data recovery IC for PCIe Gen1 and Gen2, made with two teammates and guided by Dr. Prashant Kumar. The loop locks in transistor-level simulation at both speeds. We're now moving it to a smaller process, with layout after that.",
+          "This demo is a textbook loop that shows the idea. It isn't our circuit."],
+        demo: "recover"
       } },
 
     { name: "Optical data logger", say: "My first complete FPGA pipeline, from a light sensor to a laptop.",
